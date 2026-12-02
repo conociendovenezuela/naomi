@@ -2,34 +2,40 @@
 // NAVEGACIÓN POR PESTAÑAS
 // =========================================================
 function mostrarPestana(id, boton) {
-  // 1. Ocultar todas las pestañas
   document.querySelectorAll('.pestana').forEach(function(p) {
     p.classList.remove('activa');
   });
 
-  // 2. Mostrar la pestaña seleccionada
   var target = document.getElementById(id);
   if (target) {
     target.classList.add('activa');
   }
 
-  // 3. Actualizar botón activo del menú
   document.querySelectorAll('#menu button').forEach(function(b) {
     b.classList.remove('activo');
   });
+
   if (boton) {
     boton.classList.add('activo');
   } else {
-    // Si viene de un botón interno, buscamos el botón correspondiente en el menú
-    var mapa = ['inicio','','organigrama','sedes','',
-                '','inventario','soporte','sesiones',''];
-    var idx = mapa.indexOf(id);
-    var botones = document.querySelectorAll('#menu button');
-    if (idx >= 0 && botones[idx]) botones[idx].classList.add('activo');
+    var match = document.querySelector('#menu button[data-pestana="' + id + '"]');
+    if (match) match.classList.add('activo');
   }
 
-  // 4. Volver arriba
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function mostrarSubPestanaEquipo(subId, btn) {
+  document.querySelectorAll('.subpanel-equipo').forEach(function(panel) {
+    panel.classList.remove('activo');
+  });
+  document.querySelectorAll('.subtabs-equipo button').forEach(function(b) {
+    b.classList.remove('activo');
+  });
+
+  var panelActivo = document.getElementById(subId);
+  if (panelActivo) panelActivo.classList.add('activo');
+  if (btn) btn.classList.add('activo');
 }
 
 // =========================================================
