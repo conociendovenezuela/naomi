@@ -20,6 +20,7 @@
     <button onclick="mostrarPestana('sesiones', this)">SESIONES DIDÁCTICAS</button>
     <button onclick="mostrarPestana('inventario', this)">INVENTARIO</button>
     <button onclick="mostrarPestana('soporte', this)">SOPORTE</button>
+    <button onclick="mostrarPestana('equipo', this)">EQUIPO</button>
   </nav>
 </header>
 
@@ -70,21 +71,47 @@
   <div id="organigrama" class="pestana">
     <section class="organigrama">
       <h2 class="section-title">ORGANIGRAMA INSTITUCIONAL</h2>
+      <p class="section-sub">Estructura jerárquica de la Fundación Nacional por el Turismo Social en Venezuela</p>
+
       <div class="org-tree">
-        <div class="org-node presidencia">
-          GERENCIA
+        <div class="org-nivel-superior">
+          <div class="org-node presidencia">
+            GERENCIA
+            <small>Dirección y coordinación general</small>
+          </div>
         </div>
-        <div class="org-line-v"></div>
-        <div class="org-line-h"></div>
+
+        <div class="org-tronco"></div>
+
         <div class="org-departamentos">
-          <div class="org-dept">🌴 Dpto. de Turismo Social<small>Planes vacacionales</small></div>
-          <div class="org-dept">📋 Dpto. de Administración y Finanzas<small>Presupuesto y recursos</small></div>
-          <div class="org-dept">🤝 Dpto. de Planificación<small>Vinculación con organismos</small></div>
-          <div class="org-dept destacado">💻 Dpto. de TI<small>Gestión de Equipo y Soporte al Usuario</small></div>
+          <div class="org-dept">
+            <span class="org-badge">Área Operativa</span>
+            <h4>🌴 Dpto. de Turismo Social</h4>
+            <small>Planes vacacionales y recreacionales</small>
+          </div>
+
+          <div class="org-dept">
+            <span class="org-badge">Área Administrativa</span>
+            <h4>📋 Dpto. de Administración y Finanzas</h4>
+            <small>Presupuesto, dotación y recursos</small>
+          </div>
+
+          <div class="org-dept">
+            <span class="org-badge">Área de Gestión</span>
+            <h4>🤝 Dpto. de Planificación</h4>
+            <small>Vinculación con organismos y control</small>
+          </div>
+
+          <div class="org-dept destacado">
+            <span class="org-badge badge-ti">Soporte y Activos</span>
+            <h4>💻 Dpto. de TI</h4>
+            <small>Gestión de equipo y soporte al usuario (Sede + 3 sucursales)</small>
+          </div>
         </div>
       </div>
+
       <div class="nota-caso">
-        <strong>📌 Nota del caso:</strong> El Departamento de Tecnología fue creado recientemente. Lo lideran un Ingeniero en Sistemas y un Técnico en Informática, quienes atienden la sede principal (edificio de dos pisos) y dan soporte remoto a las tres sucursales del interior, sin recursos para ampliar el personal.
+        <strong>📌 Nota del caso:</strong> El Departamento de Tecnología fue creado recientemente. Lo lideran un Ingeniero en Sistemas y un Técnico en Informática, quienes atienden la sede principal (edificio de dos pisos) y dan soporte remoto a las tres sucursales del interior, sin recursos para ampliar el personal[cite: 8].
       </div>
     </section>
   </div>
@@ -396,52 +423,373 @@
   <!-- EQUIPO -->
   <div id="equipo" class="pestana">
     <section>
-      <h2 class="section-title">Equipo y Control de Cambios</h2>
-      <p class="section-sub">Integrantes y registro de modificaciones a la web</p>
-      <div class="equipo-grid">
-        <div class="miembro">
-          <div class="avatar">A</div>
-          <h4>Integrante 1</h4>
-          <div class="rol">Coordinador</div>
-          <p>Estructura HTML y navegación.</p>
+      <h2 class="section-title">Equipo, STU y Soporte Técnico</h2>
+      <p class="section-sub">Integrantes, habilidades técnicas y blandas, SLA y continuidad del servicio</p>
+
+      <div class="subtabs-equipo" role="tablist" aria-label="Secciones de Equipo y Soporte">
+        <button type="button" class="subtab-btn activo" role="tab" aria-selected="true" onclick="mostrarSubPestanaEquipo('eq-resumen', this)">Equipo y Cambios</button>
+        <button type="button" class="subtab-btn" role="tab" aria-selected="false" onclick="mostrarSubPestanaEquipo('eq-parte1', this)">Parte I: Habilidades</button>
+        <button type="button" class="subtab-btn" role="tab" aria-selected="false" onclick="mostrarSubPestanaEquipo('eq-parte2', this)">Parte II: Soporte, SLA y Estadísticas</button>
+      </div>
+
+      <!-- SUB-PESTAÑA 1: EQUIPO Y CONTROL DE CAMBIOS -->
+      <div id="eq-resumen" class="subpanel-equipo activo" role="tabpanel">
+        <div class="equipo-grid">
+          <div class="miembro">
+            <div class="avatar">A</div>
+            <h4>Integrante 1</h4>
+            <div class="rol">Coordinador</div>
+            <p>Estructura HTML y navegación.</p>
+          </div>
+          <div class="miembro">
+            <div class="avatar">B</div>
+            <h4>Integrante 2</h4>
+            <div class="rol">Diseño</div>
+            <p>Estilos CSS y responsive.</p>
+          </div>
+          <div class="miembro">
+            <div class="avatar">C</div>
+            <h4>Integrante 3</h4>
+            <div class="rol">Contenido</div>
+            <p>Diagnóstico e inventario.</p>
+          </div>
+          <div class="miembro">
+            <div class="avatar">D</div>
+            <h4>Integrante 4</h4>
+            <div class="rol">Documentación</div>
+            <p>Recursos del Drive y PDFs.</p>
+          </div>
         </div>
-        <div class="miembro">
-          <div class="avatar">B</div>
-          <h4>Integrante 2</h4>
-          <div class="rol">Diseño</div>
-          <p>Estilos CSS y responsive.</p>
-        </div>
-        <div class="miembro">
-          <div class="avatar">C</div>
-          <h4>Integrante 3</h4>
-          <div class="rol">Contenido</div>
-          <p>Diagnóstico e inventario.</p>
-        </div>
-        <div class="miembro">
-          <div class="avatar">D</div>
-          <h4>Integrante 4</h4>
-          <div class="rol">Documentación</div>
-          <p>Recursos del Drive y PDFs.</p>
+
+        <h3 class="subtitulo-bloque">Historial de Modificaciones</h3>
+        <div class="tabla-wrapper">
+          <table class="tabla-compacta">
+            <thead>
+              <tr><th>Fecha</th><th>Integrante</th><th>Cambio realizado</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>12/11/2026</td><td>Integrante 1</td><td>Creación de la estructura base y navegación por pestañas.</td></tr>
+              <tr><td>13/11/2026</td><td>Integrante 2</td><td>Aplicación de estilos y diseño responsive.</td></tr>
+              <tr><td>14/11/2026</td><td>Integrante 3</td><td>Carga del inventario y diagnóstico tecnológico.</td></tr>
+              <tr><td>15/11/2026</td><td>Integrante 4</td><td>Enlaces al Drive y documentación de recursos.</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
-      <h3 style="color:var(--azul); text-align:center; margin-bottom:1rem;">📝 Historial de Modificaciones</h3>
-      <div class="tabla-wrapper">
-        <table style="min-width:700px;">
-          <thead>
-            <tr><th>Fecha</th><th>Integrante</th><th>Cambio realizado</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>12/11/2026</td><td>Integrante 1</td><td>Creación de la estructura base y navegación por pestañas.</td></tr>
-            <tr><td>13/11/2026</td><td>Integrante 2</td><td>Aplicación de estilos y diseño responsive.</td></tr>
-            <tr><td>14/11/2026</td><td>Integrante 3</td><td>Carga del inventario y diagnóstico tecnológico.</td></tr>
-            <tr><td>15/11/2026</td><td>Integrante 4</td><td>Enlaces al Drive y documentación de recursos.</td></tr>
-          </tbody>
-        </table>
+      <!-- SUB-PESTAÑA 2: PARTE I — HABILIDADES TÉCNICAS Y BLANDAS -->
+      <div id="eq-parte1" class="subpanel-equipo" role="tabpanel">
+        <h3 class="subtitulo-bloque">A.1. Habilidades técnicas para atender el caso de estudio</h3>
+        <div class="tabla-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Problema del caso</th>
+                <th>Habilidad técnica necesaria</th>
+                <th>¿Por qué se necesita?</th>
+                <th>Marco teórico que la respalda</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Equipos obsoletos</td><td>Conocimientos en hardware de computadoras</td><td>Para determinar si el equipo se repara o se reemplaza</td><td>ITIL (gestión de incidentes)</td></tr>
+              <tr><td>Inventario desactualizado por traslados sin registro</td><td>Administración de inventario y activos (CMDB)</td><td>Para ubicar con exactitud los 40 equipos y su estado en cada sede</td><td>ITIL (gestión de activos y configuración)</td></tr>
+              <tr><td>Actualizaciones de software sin control</td><td>Gestión de parches y despliegue de software</td><td>Para evitar fallos, incompatibilidades o vulnerabilidades en estaciones</td><td>ITIL (gestión de cambios)</td></tr>
+              <tr><td>Dependencia total del soporte remoto en sucursales</td><td>Soporte remoto y diagnóstico asistido</td><td>Para resolver incidencias a distancia sin depender de traslados físicos</td><td>ITIL (mesa de servicio / soporte técnico)</td></tr>
+              <tr><td>Desconexión intermitente de red LAN</td><td>Diagnóstico de red, switches y cableado estructurado</td><td>Para restablecer la conectividad de red en las oficinas</td><td>ITIL (gestión de incidentes)</td></tr>
+              <tr><td>Batería degradada en equipos portátiles</td><td>Diagnóstico eléctrico y reemplazo de componentes</td><td>Para mantener operativas las estaciones portátiles en jornada laboral</td><td>ITIL (gestión de incidentes)</td></tr>
+              <tr><td>Lentitud al iniciar por discos mecánicos (HDD)</td><td>Migración a SSD, clonación y optimización de SO</td><td>Para reducir tiempos de arranque y mejorar el rendimiento del puesto</td><td>ITIL (gestión de problemas)</td></tr>
+              <tr><td>Bloqueos frecuentes del explorador de archivos</td><td>Mantenimiento de SO y reparación de perfiles de usuario</td><td>Para corregir fallos recurrentes del sistema sin pérdida de datos</td><td>ITIL (gestión de incidentes)</td></tr>
+              <tr><td>Sobrecalentamiento y apagado repentino</td><td>Mantenimiento térmico, limpieza y revisión de ventilación</td><td>Para prevenir daños severos en procesador o placa base</td><td>ITIL (gestión de problemas)</td></tr>
+              <tr><td>Pantallazos azules (BSOD) al abrir hojas de cálculo</td><td>Análisis de volcados de memoria, controladores y RAM</td><td>Para identificar si el fallo proviene de memoria, drivers o sistema</td><td>ITIL (gestión de incidentes / problemas)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subtitulo-bloque">A.2. Habilidades técnicas del equipo de trabajo</h3>
+        <div class="tabla-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre del integrante</th>
+                <th>Habilidad técnica que domina</th>
+                <th>Evidencia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>María</td><td>Manejo de GLPI</td><td>Captura del ticket creado en la Actividad</td></tr>
+              <tr><td>José</td><td>Diagnóstico de hardware y cambio de RAM/SSD</td><td>Registro de revisión de equipo en bitácora</td></tr>
+              <tr><td>Integrante 3</td><td>Escritorio remoto y soporte a distancia</td><td>Captura de sesión remota con sucursal</td></tr>
+              <tr><td>Integrante 4</td><td>Respaldo y recuperación de datos de usuario</td><td>Comprobante de respaldo verificado</td></tr>
+              <tr><td>María</td><td>Clasificación y priorización de incidentes</td><td>Captura de tickets categorizados en mesa de ayuda</td></tr>
+              <tr><td>José</td><td>Pruebas de red y conectividad local</td><td>Captura de diagnóstico de red y enlace</td></tr>
+              <tr><td>Integrante 3</td><td>Instalación de sistema operativo y controladores</td><td>Captura de equipo actualizado sin errores</td></tr>
+              <tr><td>Integrante 4</td><td>Conciliación y control de inventario por sede</td><td>Planilla de verificación de activos</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subtitulo-bloque">B.1. Habilidades blandas para atender la situación actual</h3>
+        <div class="tabla-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Situación del caso</th>
+                <th>Habilidad blanda necesaria</th>
+                <th>Conducta observable esperada</th>
+                <th>Marco teórico que la respalda</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Trabajador que se llevó el equipo y se queja</td><td>Empatía</td><td>Escuchar sin interrumpir, validar su frustración antes de explicar el proceso</td><td>Goleman (Inteligencia Emocional)</td></tr>
+              <tr><td>Usuario de sucursal molesto por demora en atención</td><td>Autocontrol emocional</td><td>Mantener tono calmado y respetuoso sin responder a la defensiva</td><td>Goleman (Inteligencia Emocional)</td></tr>
+              <tr><td>Traslados de equipos sin notificar a TI</td><td>Comunicación asertiva</td><td>Explicar con claridad el impacto del cambio y acordar el registro</td><td>Riggio (Habilidades Sociales)</td></tr>
+              <tr><td>Solicitudes urgentes simultáneas de varias áreas</td><td>Gestión del estrés y priorización</td><td>Comunicar tiempos realistas y atender según prioridad operativa</td><td>Goleman (Inteligencia Emocional)</td></tr>
+              <tr><td>Usuario que no comprende tecnicismos informáticos</td><td>Claridad y adaptación del lenguaje</td><td>Explicar el estado del equipo en términos sencillos y directos</td><td>SayIT (Soft Skills para TI)</td></tr>
+              <tr><td>Reclamo por lentitud durante procesos administrativos</td><td>Escucha activa</td><td>Parafrasear el problema y confirmar qué tarea necesita prioridad</td><td>Riggio (Habilidades Sociales)</td></tr>
+              <tr><td>Resistencia a entregar equipo para revisión</td><td>Negociación y persuasión</td><td>Exponer el beneficio del diagnóstico y acordar una alternativa</td><td>Riggio (Habilidades Sociales)</td></tr>
+              <tr><td>Molestia por cambios visuales tras actualización</td><td>Paciencia</td><td>Guiar paso a paso con calma sin juzgar el nivel del usuario</td><td>SayIT (Soft Skills para TI)</td></tr>
+              <tr><td>Desconfianza ante una falla que se repite</td><td>Credibilidad y transparencia</td><td>Informar con honestidad el avance y cumplir los plazos acordados</td><td>SayIT (Soft Skills para TI)</td></tr>
+              <tr><td>Sobrecarga de 2 técnicos para 4 sedes</td><td>Colaboración y trabajo en equipo</td><td>Coordinar tareas entre el equipo y mantener informada a la sede</td><td>Goleman (Inteligencia Emocional)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subtitulo-bloque">B.2. Habilidades blandas del equipo de trabajo</h3>
+        <div class="tabla-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre del integrante</th>
+                <th>Habilidad blanda demostrada</th>
+                <th>Situación concreta donde la demostró</th>
+                <th>Marco teórico que la respalda</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>José</td><td>Paciencia</td><td>En el role play del trabajador molesto, mantuvo la calma y no interrumpió</td><td>Goleman (Inteligencia Emocional)</td></tr>
+              <tr><td>María</td><td>Empatía</td><td>Al atender a un usuario preocupado por su equipo, validó su malestar antes de actuar</td><td>Goleman (Inteligencia Emocional)</td></tr>
+              <tr><td>Integrante 3</td><td>Escucha activa</td><td>Resumió lo expresado por el usuario para confirmar que entendió el caso</td><td>Riggio (Habilidades Sociales)</td></tr>
+              <tr><td>Integrante 4</td><td>Comunicación asertiva</td><td>Indicó con respeto los tiempos de atención y el seguimiento del caso</td><td>Riggio (Habilidades Sociales)</td></tr>
+              <tr><td>José</td><td>Tolerancia a la frustración</td><td>Mantuvo la serenidad ante una simulación con reclamos reiterados</td><td>Goleman (Inteligencia Emocional)</td></tr>
+              <tr><td>María</td><td>Orientación al servicio</td><td>Acompañó al usuario hasta verificar que quedó conforme con la orientación</td><td>SayIT (Soft Skills para TI)</td></tr>
+              <tr><td>Integrante 3</td><td>Capacidad de síntesis</td><td>Presentó de forma breve y clara los pasos necesarios para avanzar</td><td>SayIT (Soft Skills para TI)</td></tr>
+              <tr><td>Integrante 4</td><td>Responsabilidad</td><td>Cumplió con el seguimiento comprometido sin evadir el caso</td><td>Goleman (Inteligencia Emocional)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subtitulo-bloque">B.3. Decálogo del Soporte</h3>
+        <ol class="decalogo-lista">
+          <li><strong>Escuchar antes de actuar:</strong> cuando el trabajador de la sede del interior llame molesto, el técnico debe dejarlo terminar su reclamo antes de proponer una solución.</li>
+          <li><strong>Validar lo que siente el usuario:</strong> si un trabajador está estresado por una demora, el técnico reconoce su incomodidad antes de explicar el turno de atención.</li>
+          <li><strong>Mantener un tono sereno y cordial:</strong> ante un reclamo en tono alto, el técnico responde con calma y cortesía en todo momento.</li>
+          <li><strong>Hablar con lenguaje sencillo:</strong> cuando el usuario desconoce términos técnicos, el técnico explica la situación en palabras cotidianas.</li>
+          <li><strong>Cumplir los compromisos de comunicación:</strong> si el técnico indica que dará aviso en una hora, contacta al usuario en ese lapso aunque el caso siga abierto.</li>
+          <li><strong>No señalar ni culpar al usuario:</strong> si hubo un descuido al operar el equipo, el técnico orienta con respeto sin reproches.</li>
+          <li><strong>Respetar el espacio y momento del usuario:</strong> antes de intervenir en un puesto de trabajo, el técnico coordina con amabilidad el momento adecuado.</li>
+          <li><strong>Cuidar la confidencialidad del trato:</strong> los comentarios o dificultades de un trabajador se manejan con reserva y respeto.</li>
+          <li><strong>Atender con igual disposición cada consulta:</strong> frente a preguntas frecuentes, el técnico mantiene la misma amabilidad que en la primera atención.</li>
+          <li><strong>Cerrar con cortesía y amabilidad:</strong> al finalizar la interacción, el técnico agradece el tiempo del usuario y se despide con cordialidad.</li>
+        </ol>
+
+        <h3 class="subtitulo-bloque">B.4. Infografía — Marco teórico de habilidades blandas</h3>
+        <div class="infografia-3capas">
+          <div class="capa-box">
+            <h4>Capa 1: Definición teórica</h4>
+            <p><strong>Goleman (Inteligencia Emocional):</strong> capacidad de reconocer y manejar las emociones propias y ajenas mediante empatía, autorregulación y trato social.</p>
+            <p><strong>Riggio (Habilidades Sociales):</strong> competencias de comunicación, escucha, expresividad y regulación en las relaciones interpersonales.</p>
+            <p><strong>SayIT (Soft Skills para TI):</strong> aplicación de habilidades humanas y comunicativas en la atención y servicio de tecnología.</p>
+          </div>
+          <div class="capa-box">
+            <h4>Capa 2: Aplicación al caso de la Fundación</h4>
+            <p><strong>Goleman:</strong> el técnico mantiene la calma y valida al trabajador que reclama por un equipo trasladado o con fallas.</p>
+            <p><strong>Riggio:</strong> al atender a distancia a las sucursales, el técnico comunica con claridad y evita malentendidos con el usuario.</p>
+            <p><strong>SayIT:</strong> el soporte traduce el estado del caso a un lenguaje claro y cercano para el personal de las distintas áreas.</p>
+          </div>
+          <div class="capa-box">
+            <h4>Capa 3: Autoevaluación</h4>
+            <p><em>"Al relacionar la inteligencia emocional y las habilidades sociales con mi rol en soporte, necesito reforzar mi paciencia y escucha sin interrupciones cuando atiendo a un usuario molesto para responder con mayor calma y claridad."</em></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PESTAÑA 3: PARTE II — SOPORTE TÉCNICO, SLA Y ESTADÍSTICAS -->
+      <div id="eq-parte2" class="subpanel-equipo" role="tabpanel">
+        <h3 class="subtitulo-bloque">1.1 – 1.3. Clasificación del soporte técnico</h3>
+        <div class="tabla-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Escenario / Problema</th>
+                <th>¿Incidente o problema? (ITIL)</th>
+                <th>Naturaleza</th>
+                <th>Consecuencia para la Fundación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Actual:</strong> Equipos obsoletos</td><td>Problema (causa raíz: falta de mantenimiento y equipos antiguos)</td><td>Técnico</td><td>Trabajadores no pueden hacer su trabajo de contratación de servicio</td></tr>
+              <tr><td><strong>Actual:</strong> Inventario desactualizado por traslados sin registro</td><td>Problema (causa raíz: falta de control y registro de movimientos)</td><td>Proceso</td><td>Dificultad para localizar equipos y planificar soporte o reposición</td></tr>
+              <tr><td><strong>Actual:</strong> Dependencia total del soporte remoto en sucursales</td><td>Problema (causa raíz: 2 personas en TI para 4 sedes)</td><td>Proceso / Comunicación</td><td>Demoras en atención a distancia cuando coinciden múltiples casos</td></tr>
+              <tr><td><strong>Futuro 1:</strong> Controladores faltantes en equipos nuevos</td><td>Incidente</td><td>Técnico</td><td>Dispositivos sin funcionamiento pleno al encender el equipo</td></tr>
+              <tr><td><strong>Futuro 2:</strong> Falta de activación de software ofimático</td><td>Incidente</td><td>Proceso</td><td>Retraso para redactar documentos o planillas de trabajo</td></tr>
+              <tr><td><strong>Futuro 3:</strong> Migración incompleta de archivos de usuario</td><td>Incidente</td><td>Proceso</td><td>Pérdida temporal de acceso a documentos previos del trabajador</td></tr>
+              <tr><td><strong>Futuro 4:</strong> Acumulación de tickets al entregar el convenio</td><td>Problema</td><td>Proceso</td><td>Saturación del equipo de TI durante la puesta en marcha</td></tr>
+              <tr><td><strong>Futuro 5:</strong> Impresoras o red mal configuradas en sucursal</td><td>Incidente</td><td>Técnico</td><td>Imposibilidad de imprimir reportes o conectar al recurso local</td></tr>
+              <tr><td><strong>Futuro 6:</strong> Uso inadecuado del nuevo hardware por falta de guía</td><td>Problema</td><td>Comunicación</td><td>Fallas operativas o desgaste prematuro por desconocimiento</td></tr>
+              <tr><td><strong>Futuro 7:</strong> Equipos nuevos ingresados sin código ni registro</td><td>Problema</td><td>Proceso</td><td>El inventario nace desactualizado desde la recepción</td></tr>
+              <tr><td><strong>Futuro 8:</strong> Falla de fábrica en una unidad recién recibida</td><td>Incidente</td><td>Técnico</td><td>Equipo fuera de servicio y trámite de garantía con proveedor</td></tr>
+              <tr><td><strong>Futuro 9:</strong> Saturación de red al sincronizar datos en sedes</td><td>Problema</td><td>Técnico</td><td>Lentitud en la operación diaria de las oficinas</td></tr>
+              <tr><td><strong>Futuro 10:</strong> Dudas repetitivas por falta de inducción básica</td><td>Problema</td><td>Comunicación</td><td>Aumento de solicitudes básicas que restan tiempo a casos críticos</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subtitulo-bloque">2.1. SLA por categoría de atención</h3>
+        <h4 class="subtitulo-menor">Categoría: Hardware</h4>
+        <div class="tabla-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Problema</th><th>Categoría</th><th>Prioridad</th><th>Impacto (usuarios)</th><th>Urgencia</th><th>Tiempo de respuesta</th><th>Tiempo de resolución</th><th>¿A quién se escala si no se cumple?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Equipo clave fuera de servicio en operación</td><td>Hardware</td><td>Crítico</td><td>5 a 15 usuarios</td><td>Alta</td><td>15 minutos</td><td>4 horas</td><td>Ingeniero en Sistemas / Gerencia</td></tr>
+              <tr><td>Falla de hardware en puesto de trabajo activo</td><td>Hardware</td><td>Alto</td><td>1 a 4 usuarios</td><td>Alta</td><td>30 minutos</td><td>8 horas</td><td>Ingeniero en Sistemas</td></tr>
+              <tr><td>Accesorio con falla con reemplazo disponible</td><td>Hardware</td><td>Medio</td><td>1 usuario</td><td>Intermedia</td><td>2 horas</td><td>24 horas</td><td>Técnico líder / Coordinación TI</td></tr>
+              <tr><td>Limpieza o ajuste menor no urgente</td><td>Hardware</td><td>Bajo</td><td>1 usuario</td><td>Baja</td><td>1 día hábil</td><td>5 días hábiles</td><td>Técnico de TI</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="subtitulo-menor">Categoría: Software</h4>
+        <div class="tabla-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Problema</th><th>Categoría</th><th>Prioridad</th><th>Impacto (usuarios)</th><th>Urgencia</th><th>Tiempo de respuesta</th><th>Tiempo de resolución</th><th>¿A quién se escala si no se cumple?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Sistema principal inoperativo para el área</td><td>Software</td><td>Crítico</td><td>10+ usuarios</td><td>Alta</td><td>15 minutos</td><td>4 horas</td><td>Ingeniero en Sistemas / Soporte de sistema</td></tr>
+              <tr><td>Error recurrente o bloqueo de aplicación</td><td>Software</td><td>Alto</td><td>1 a 5 usuarios</td><td>Alta</td><td>30 minutos</td><td>8 horas</td><td>Ingeniero en Sistemas</td></tr>
+              <tr><td>Instalación o ajuste de configuración de programa</td><td>Software</td><td>Medio</td><td>1 a 3 usuarios</td><td>Intermedia</td><td>2 horas</td><td>24 horas</td><td>Ingeniero en Sistemas</td></tr>
+              <tr><td>Consulta general de uso o formato</td><td>Software</td><td>Bajo</td><td>1 usuario</td><td>Baja</td><td>1 día hábil</td><td>5 días hábiles</td><td>Técnico de TI</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="subtitulo-menor">Categoría: Redes y conectividad</h4>
+        <div class="tabla-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Problema</th><th>Categoría</th><th>Prioridad</th><th>Impacto (usuarios)</th><th>Urgencia</th><th>Tiempo de respuesta</th><th>Tiempo de resolución</th><th>¿A quién se escala si no se cumple?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Caída total de red en sede o sucursal</td><td>Redes y conectividad</td><td>Crítico</td><td>Toda la sede/área</td><td>Alta</td><td>15 minutos</td><td>4 horas</td><td>Ingeniero en Sistemas / Proveedor de red</td></tr>
+              <tr><td>Intermitencia de red que afecta varias estaciones</td><td>Redes y conectividad</td><td>Alto</td><td>3 a 10 usuarios</td><td>Alta</td><td>30 minutos</td><td>8 horas</td><td>Ingeniero en Sistemas</td></tr>
+              <tr><td>Punto de red o conexión lenta en un puesto</td><td>Redes y conectividad</td><td>Medio</td><td>1 a 3 usuarios</td><td>Intermedia</td><td>2 horas</td><td>24 horas</td><td>Ingeniero en Sistemas</td></tr>
+              <tr><td>Ordenamiento o etiquetado de cableado</td><td>Redes y conectividad</td><td>Bajo</td><td>1 usuario</td><td>Baja</td><td>1 día hábil</td><td>5 días hábiles</td><td>Técnico de TI</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="subtitulo-menor">Categoría: Soporte remoto</h4>
+        <div class="tabla-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Problema</th><th>Categoría</th><th>Prioridad</th><th>Impacto (usuarios)</th><th>Urgencia</th><th>Tiempo de respuesta</th><th>Tiempo de resolución</th><th>¿A quién se escala si no se cumple?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Sucursal sin acceso operativo remoto</td><td>Soporte remoto</td><td>Crítico</td><td>5 a 10 usuarios</td><td>Alta</td><td>15 minutos</td><td>4 horas</td><td>Ingeniero en Sistemas / Enlace de sucursal</td></tr>
+              <tr><td>Falla remota que detiene labor de usuario</td><td>Soporte remoto</td><td>Alto</td><td>1 a 3 usuarios</td><td>Alta</td><td>30 minutos</td><td>8 horas</td><td>Ingeniero en Sistemas</td></tr>
+              <tr><td>Asistencia remota para ajuste de equipo</td><td>Soporte remoto</td><td>Medio</td><td>1 usuario</td><td>Intermedia</td><td>2 horas</td><td>24 horas</td><td>Técnico de TI</td></tr>
+              <tr><td>Orientación remota básica</td><td>Soporte remoto</td><td>Bajo</td><td>1 usuario</td><td>Baja</td><td>1 día hábil</td><td>5 días hábiles</td><td>Técnico de TI</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alerta">
+          <strong>2.2 Justificación de tiempos (ITIL e ISO 20000):</strong> Los tiempos de respuesta y resolución se establecieron según el impacto sobre los usuarios y la urgencia operativa, considerando que el área de TI cuenta con 2 integrantes para atender la sede principal y las 3 sucursales. De acuerdo con ITIL (gestión de incidentes), priorizar por impacto y urgencia permite atender primero lo que detiene el trabajo, mientras que ISO 20000 respalda contar con acuerdos documentados y medibles para evaluar el cumplimiento del servicio.
+        </div>
+
+        <div class="nota-caso">
+          <strong>2.3 Nota por incumplimiento del SLA:</strong> Si no se cumple un tiempo de SLA (bajo el enfoque de ITIL 4, ISO 20000 y COBIT), el caso se escala de inmediato al nivel superior correspondiente, se deja registro del incumplimiento en el control de tickets/bitácora y se revisa con el jefe o responsable del área para analizar el riesgo y las causas del retraso.
+        </div>
+
+        <h3 class="subtitulo-bloque">3.1 – 3.2. Medidas para la continuidad del soporte técnico</h3>
+        <div class="tabla-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Medida</th>
+                <th>¿Qué problema del caso atiende?</th>
+                <th>Indicador estadístico</th>
+                <th>Meta</th>
+                <th>Fuente de datos</th>
+                <th>Recolección del dato (2 oraciones)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Levantamiento y codificación de equipos</td><td>Equipos sin control tras traslados</td><td>% de equipos inventariados</td><td>100% en 3 meses</td><td>Registro de GLPI</td><td>El técnico registra cada equipo verificado en GLPI al revisarlo. Cada mes se calcula el porcentaje sobre el total de equipos de las sedes.</td></tr>
+              <tr><td>2. Plan de baja o reemplazo de obsoletos</td><td>Equipos obsoletos</td><td>% de equipos obsoletos atendidos</td><td>100% en 6 meses</td><td>Registro de activos / GLPI</td><td>El equipo de TI anota cada unidad evaluada o sustituida en el registro. Mensualmente se revisa el avance frente al total obsoleto.</td></tr>
+              <tr><td>3. Control formal de traslados</td><td>Traslados sin registro</td><td>% de traslados registrados</td><td>100% continuo</td><td>GLPI / Bitácora</td><td>Cada movimiento entre áreas o sedes se anota en el registro al momento del traslado. Semanalmente se contrasta con los reportes recibidos.</td></tr>
+              <tr><td>4. Calendario de actualizaciones</td><td>Actualizaciones sin control</td><td>% de estaciones actualizadas</td><td>95% en 3 meses</td><td>Reporte de SO / GLPI</td><td>El técnico registra las actualizaciones aplicadas en cada máquina en una planilla. Al cierre del mes se mide el porcentaje de equipos al día.</td></tr>
+              <tr><td>5. Guía de diagnóstico remoto</td><td>Dependencia del soporte remoto</td><td>% de casos resueltos en remoto</td><td>75% en 3 meses</td><td>Tickets de GLPI</td><td>Al cerrar cada atención remota se indica si quedó resuelta a distancia. Mensualmente se calcula la proporción de cierres remotos efectivos.</td></tr>
+              <tr><td>6. Control de insumos y repuestos básicos</td><td>Demora en reparaciones</td><td>% de insumos básicos disponibles</td><td>90% en 2 meses</td><td>Control de almacén TI</td><td>El técnico anota entradas y salidas de piezas en el registro de inventario. Cada quincena se verifica la disponibilidad del stock mínimo.</td></tr>
+              <tr><td>7. Instructivo de fallas frecuentes</td><td>Consultas básicas repetitivas</td><td>% de reducción de tickets básicos</td><td>30% en 3 meses</td><td>Registro de GLPI</td><td>Cada ticket se clasifica según el tipo de falla al registrarse. Al final de cada mes se compara la cantidad de casos básicos frente al mes previo.</td></tr>
+              <tr><td>8. Rutina de respaldo de información</td><td>Riesgo de pérdida de datos</td><td>% de respaldos completados</td><td>100% mensual</td><td>Bitácora de respaldos</td><td>El responsable anota la fecha y estado de cada respaldo realizado. Cada mes se revisa el cumplimiento según el cronograma establecido.</td></tr>
+              <tr><td>9. Seguimiento de tiempos SLA</td><td>Retrasos sin medición</td><td>% de tickets dentro del SLA</td><td>85% en 3 meses</td><td>Reportes de GLPI</td><td>Se registran las horas de apertura y atención de cada ticket en el sistema. Mensualmente se mide el porcentaje atendido dentro del plazo fijado.</td></tr>
+              <tr><td>10. Revisión de fallas recurrentes</td><td>Incidentes que se repiten</td><td>% de fallas recurrentes analizadas</td><td>100% trimestral</td><td>Registro de incidentes</td><td>El equipo revisa los casos repetitivos y anota su causa en el registro. Cada trimestre se verifica el porcentaje de fallas analizadas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subtitulo-bloque">3.3. Comparativa estadística: Situación actual vs. Meta</h3>
+        <div class="tabla-wrapper">
+          <table class="tabla-compacta">
+            <thead>
+              <tr>
+                <th>Indicador</th>
+                <th>Situación actual (simulada)</th>
+                <th>Meta</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Equipos inventariados</td><td>45% actual</td><td>100% meta (3 meses)</td></tr>
+              <tr><td>Equipos obsoletos gestionados</td><td>17% actual</td><td>100% meta (6 meses)</td></tr>
+              <tr><td>Traslados con registro</td><td>30% actual</td><td>100% meta (continuo)</td></tr>
+              <tr><td>Cumplimiento de SLA</td><td>55% actual</td><td>85% meta (3 meses)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subtitulo-bloque">4.1. Infografía — Marco teórico del soporte técnico</h3>
+        <div class="infografia-3capas">
+          <div class="capa-box">
+            <h4>Capa 1: Definición y fundamentos</h4>
+            <p><strong>ITIL:</strong> marco de buenas prácticas para gestionar servicios de TI, incidentes, problemas y cambios.</p>
+            <p><strong>COBIT:</strong> marco de gobierno y control de TI orientado a alinear la tecnología con los objetivos y riesgos de la organización.</p>
+            <p><strong>ISO 20000:</strong> norma internacional para sistemas de gestión de servicios de TI basada en procesos documentados y mejora continua.</p>
+          </div>
+          <div class="capa-box">
+            <h4>Capa 2: Aplicación al caso</h4>
+            <p><strong>ITIL:</strong> clasificar los equipos obsoletos y traslados sin registro como problemas y gestionar los incidentes por prioridad.</p>
+            <p><strong>COBIT:</strong> controlar el riesgo operativo al tener 2 técnicos para 4 sedes y recibir nuevos equipos del convenio.</p>
+            <p><strong>ISO 20000:</strong> mantener definidos y registrados los SLA, reportes y seguimiento del servicio.</p>
+          </div>
+          <div class="capa-box">
+            <h4>Capa 3: Relación entre los tres</h4>
+            <p><strong>COBIT</strong> orienta el gobierno y control del riesgo, <strong>ITIL</strong> organiza la gestión operativa del servicio e <strong>ISO 20000</strong> formaliza y audita su cumplimiento continuo.</p>
+          </div>
+        </div>
       </div>
     </section>
   </div>
-
 </main>
 
 <footer>
