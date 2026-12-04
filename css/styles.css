@@ -100,6 +100,53 @@ nav button.activo {
   font-weight: 700;
 }
 
+/* =========================================================
+   MENÚ DESPLEGABLE EN LA BARRA SUPERIOR (SESIONES -> HABILIDADES)
+   ========================================================= */
+.nav-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 185px;
+  background: var(--azul-oscuro);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 0.4rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  z-index: 1200;
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+  display: block;
+  animation: aparecer 0.2s ease;
+}
+
+.nav-dropdown-menu button {
+  width: 100%;
+  text-align: left;
+  display: block;
+  padding: 0.6rem 0.85rem;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: transparent;
+}
+
+.nav-dropdown-menu button:hover,
+.nav-dropdown-menu button.activo {
+  background: var(--dorado);
+  color: var(--azul-oscuro);
+  font-weight: 700;
+}
+
 main {
   padding-top: 76px;
   min-height: 100vh;
@@ -425,6 +472,70 @@ section {
     height: 12px;
   }
 }
+
+/* =========================================================
+   DIAGNÓSTICO SITUACIONAL EN ORGANIGRAMA (LISTA VERTICAL)
+   ========================================================= */
+.diagnostico-org {
+  margin-top: 2.25rem;
+  background: #ffffff;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(0, 63, 125, 0.05);
+}
+
+.diagnostico-intro {
+  font-size: 0.94rem;
+  color: var(--texto);
+  margin-bottom: 1.25rem;
+  line-height: 1.6;
+}
+
+.diagnostico-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.diag-item {
+  width: 100%;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid var(--rojo);
+  border-radius: 10px;
+  padding: 0.95rem 1.2rem;
+}
+
+.diag-item h4 {
+  color: var(--azul);
+  font-size: 0.98rem;
+  margin-bottom: 0.3rem;
+}
+
+.diag-item p {
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.diag-item.diag-destacado {
+  border-left-color: var(--naranja);
+  background: #fffdf8;
+}
+
+@media (max-width: 560px) {
+  .diagnostico-org {
+    padding: 1.1rem;
+  }
+
+  .diag-item {
+    padding: 0.85rem 1rem;
+  }
+}
+
 
 /* =========================================================
    SEDES Y DEPARTAMENTOS
@@ -1157,16 +1268,21 @@ footer a:hover {
   nav {
     width: 100%;
     justify-content: flex-start;
-    overflow-x: auto;
-    flex-wrap: nowrap;
+    overflow: visible;
+    flex-wrap: wrap;
     padding-bottom: 0.25rem;
-    -webkit-overflow-scrolling: touch;
+    gap: 0.35rem;
   }
 
   nav button {
     font-size: 0.75rem;
     padding: 0.42rem 0.65rem;
     flex-shrink: 0;
+  }
+
+  .nav-dropdown-menu {
+    left: 0;
+    min-width: 170px;
   }
 
   main {
@@ -1196,10 +1312,6 @@ footer a:hover {
   td {
     padding: 0.6rem 0.65rem;
     font-size: 0.8rem;
-  }
-
-  .org-line-h {
-    width: 90%;
   }
 
   form {
