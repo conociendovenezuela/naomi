@@ -1,5 +1,5 @@
 // =========================================================
-// NAVEGACIÓN POR PESTAÑAS
+// NAVEGACIÓN POR PESTAÑAS Y DESPLEGABLE SUPERIOR
 // =========================================================
 function mostrarPestana(id, boton) {
   document.querySelectorAll('.pestana').forEach(function(p) {
@@ -22,7 +22,26 @@ function mostrarPestana(id, boton) {
     if (match) match.classList.add('activo');
   }
 
+  var padreBtn = document.querySelector('#dropdown-sesiones .nav-dropdown-btn');
+  if (padreBtn) {
+    padreBtn.setAttribute('aria-expanded', 'false');
+  }
+
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function abrirPestanaDesdeDropdown(id, botonItem) {
+  mostrarPestana(id, null);
+
+  var padreBtn = document.querySelector('#dropdown-sesiones .nav-dropdown-btn');
+  if (padreBtn) {
+    padreBtn.classList.add('activo');
+    padreBtn.setAttribute('aria-expanded', 'true');
+  }
+
+  if (botonItem) {
+    botonItem.classList.add('activo');
+  }
 }
 
 function mostrarSubPestanaEquipo(subId, btn) {
@@ -31,11 +50,15 @@ function mostrarSubPestanaEquipo(subId, btn) {
   });
   document.querySelectorAll('.subtabs-equipo button').forEach(function(b) {
     b.classList.remove('activo');
+    b.setAttribute('aria-selected', 'false');
   });
 
   var panelActivo = document.getElementById(subId);
   if (panelActivo) panelActivo.classList.add('activo');
-  if (btn) btn.classList.add('activo');
+  if (btn) {
+    btn.classList.add('activo');
+    btn.setAttribute('aria-selected', 'true');
+  }
 }
 
 // =========================================================
