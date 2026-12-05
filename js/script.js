@@ -114,6 +114,138 @@ const inventarioEquipos = [
   { codigo: "CV-S3-07", marca: "Lenovo", modelo: "ThinkCentre M72e", ram: "4 GB", cpu: "Core i3-3220", so: "Win 10 Home", depto: "Atención al Trabajador", sede: "Sucursal 3", estado: "Operativo", claseEstado: "operativo", problema: "Muy lento; en el límite de su vida útil." }
 ];
 
+function obtenerEquiposFiltrados() {
+  var selectSede = document.getElementById('filtroSede');
+  var selectEstado = document.getElementById('filtroEstado');
+  var sede = selectSede ? selectSede.value : '';
+  var estado = selectEstado ? selectEstado.value : '';
+
+  return inventarioEquipos.filter(function(eq) {
+    var okSede = !sede || eq.sede === sede;
+    var okEstado = !estado || eq.estado === estado;
+    return okSede && okEstado;
+  });
+}
+
+function crearBarraHtml(etiqueta, valor, total, claseColor, detalleExtra) {
+  var pct = total > 0 ? Math.round((valor / total) * 1000) / 10 : 0;
+  var textoDerecha = detalleExtra ? detalleExtra : (valor + ' (' + pct + '%)');
+  return (
+    '<div class="barra-item">' +
+      '<div class="barra-meta">' +
+        '<span>' + etiqueta + '</span>' +
+        '<span>' + textoDerecha + '</span>' +
+      '</div>' +
+      '<div class="barra-track">' +
+        '<div class="barra-fill ' + (claseColor || '') + '" style="width:' + pct + '%;"></div>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function renderizarPanelEstadistico(listaActual) {
+  var totalBase = inventarioEquipos.length;
+  var totalActual = listaActual.length;
+
+  var operativos = listaActual.filter(function(eq) { return eq.estado === "Operativo"; }).length;
+  var fallas = listaActual.filter(function(eq) { return eq.estado === "En reparación"; }).length;
+  var criticos = listaActual.filter(function(eq) { return eq.estado === "Crítico"; }).length;
+  var obsoletos = listaActual.filter(function(eq) { return eq.estado === "Obsoleto"; }).length;
+
+  var pctOp = totalActual > 0 ? ((operativos / totalActual) * 100).toFixed(1) : '0.0';
+  var badgeOp = document.getElementById('porcentajeOperatividad');
+  if (badgeOp) {
+    badgeOp.textContent = pctOp + '% Operativo (' + operativos + '/' + totalActual + ')';
+  }
+
+  var selectSede = document.getElementById('filtroSede');
+  var selectEstado = document.getElementById('filtroEstado');
+  var sedeVal = selectSede ? selectSede.value : '';
+  var estadoVal = selectEstado ? selectEstado.value : '';
+
+  var descFiltro = document.getElementById('resumenFiltroTexto');
+  if (descFiltro) {
+    var partes = [];
+    partes.push(sedeVal ? 'Sede: ' + sedeVal : 'Todas las sedes');
+    partes.push(estadoVal ? 'Estado: ' + estadoVal : 'Todos los estados');
+    descFiltro.textContent = 'Mostrando ' + totalActual + ' de ' + totalBase + ' equipos — ' + partes.join(' | ');
+  }
+
+  var contEstado = document.getElementById('barrasEstadoInv');
+  if (contEstado) {
+    contEstado.innerHTML = [
+      crearBarraHtml('Operativos', operativos, totalActual, 'operativo'),
+      crearBarraHtml('Fallas (En reparación)', fallas, totalActual, 'reparacion'),
+      crearBarraHtml('Críticos', criticos, totalActual, 'critico'),
+      crearBarraHtml('Obsoletos', obsoletos, totalActual, 'obsoleto')
+    ].join('');
+  }
+
+  var contSede = document.getElementById('barrasSedeInv');
+  if (contSede) {
+    var sedes = ['Sede Principal', 'Sucursal 1', 'Sucursal 2', 'Sucursal 3'];
+    contSede.innerHTML = sedes.map(function(nombreSede) {
+      var enSede = listaActual.filter(function(eq) { return eq.sede === nombreSede; });
+      var noOp = enSede.filter(function(eq) { return eq.estado !== "Operativo"; }).length;
+      var detalle = enSede.length + ' eq. (' + noOp + ' no op.)';
+      return crearBarraHtml(nombreSede, enSede.length, totalActual || 1, '', detalle);
+    }).join('');
+  }
+
+  var contSo = document.getElementById('barrasSoInv');
+  if (contSo) {
+    var conteoSo = {};
+    listaActual.forEach(function(eq) {
+      conteoSo[eq.so] = (conteoSo[eq.so] || 0) + 1;
+    });
+    var clavesSo = Object.keys(conteoSo).sort(function(a, b) {
+      return conteoSo[b] - conteoSo[a];
+    });
+    contSo.innerHTML = clavesSo.length
+      ? clavesSo.map(function(soNombre) {
+          var colorSo = (soNombre.indexOf('7') !== -1 || soNombre.indexOf('8') !== -1) ? 'obsoleto' : '';
+          return crearBarraHtml(soNombre, conteoSo[soNombre], totalActual || 1, colorSo);
+        }).join('')
+      : '<p style="font-size:0.85rem;color:var(--texto-suave);">Sin registros para el filtro seleccionado.</p>';
+  }
+}
+
+function actualizarEstadisticasInventario() {
+  var total = inventarioEquipos.length;
+  var obsoletos = inventarioEquipos.filter(function(eq) { return eq.estado === "Obsoleto"; }).length;
+  var fallas = inventarioEquipos.filter(function(eq) { return eq.estado === "En reparación"; }).length;
+  var criticos = inventarioEquipos.filter(function(eq) { return eq.estado === "Crítico"; }).length;
+  var operativos = inventarioEquipos.filter(function(eq) { return eq.estado === "Operativo"; }).length;
+
+  var elTotal = document.getElementById('statTotal');
+  var elObs = document.getElementById('statObsoletos');
+  var elFallas = document.getElementById('statFallas');
+  var elCrit = document.getElementById('statCriticos');
+  var elOp = document.getElementById('statOperativos');
+
+  if (elTotal) elTotal.textContent = total;
+  if (elObs) elObs.textContent = obsoletos;
+  if (elFallas) elFallas.textContent = fallas;
+  if (elCrit) elCrit.textContent = criticos;
+  if (elOp) elOp.textContent = operativos;
+}
+
+function filtrarPorTarjeta(estado) {
+  var selectEstado = document.getElementById('filtroEstado');
+  if (selectEstado) {
+    selectEstado.value = estado;
+    filtrarTabla();
+  }
+}
+
+function resetearFiltrosInventario() {
+  var selectSede = document.getElementById('filtroSede');
+  var selectEstado = document.getElementById('filtroEstado');
+  if (selectSede) selectSede.value = '';
+  if (selectEstado) selectEstado.value = '';
+  filtrarTabla();
+}
+
 function cargarInventario() {
   var tbody = document.querySelector('#tablaEquipos tbody');
   if (!tbody) return;
@@ -134,6 +266,9 @@ function cargarInventario() {
       '</tr>'
     );
   }).join('');
+
+  actualizarEstadisticasInventario();
+  renderizarPanelEstadistico(inventarioEquipos);
 }
 
 // =========================================================
@@ -149,6 +284,8 @@ function filtrarTabla() {
     var okEstado = !estado || fila.dataset.estado === estado;
     fila.style.display = (okSede && okEstado) ? '' : 'none';
   });
+
+  renderizarPanelEstadistico(obtenerEquiposFiltrados());
 }
 
 document.addEventListener('DOMContentLoaded', cargarInventario);
