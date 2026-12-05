@@ -822,6 +822,11 @@ tbody tr:last-child td {
   background: var(--verde);
 }
 
+.num-card.amarillo {
+  background: #B6BF0B;
+  color: #ffffff;
+}
+
 /* =========================================================
    SOPORTE FORMULARIO
    ========================================================= */
@@ -1335,5 +1340,240 @@ footer a:hover {
 
   .infografia-3capas {
     grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   PANEL ESTADÍSTICO VISUAL DE INVENTARIO
+   ========================================================= */
+.panel-estadistico-inv {
+  background: var(--gris);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 4px 16px rgba(0, 63, 125, 0.05);
+}
+
+.panel-est-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #dbe2ec;
+}
+
+.panel-est-header h3 {
+  color: var(--azul);
+  font-size: 1.08rem;
+}
+
+.panel-est-header p {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  margin: 0.15rem 0 0;
+}
+
+.badge-dinamico {
+  background: var(--azul);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+}
+
+.est-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.15rem;
+}
+
+.est-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+}
+
+.est-card h4 {
+  color: var(--azul);
+  font-size: 0.95rem;
+  margin-bottom: 0.85rem;
+}
+
+.barras-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.barra-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.barra-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.barra-meta span:last-child {
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+.barra-track {
+  width: 100%;
+  height: 9px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+  background: var(--azul-claro);
+}
+
+.barra-fill.operativo {
+  background: var(--verde);
+}
+
+.barra-fill.reparacion {
+  background: var(--rojo);
+}
+
+.barra-fill.critico {
+  background: #ca8a04;
+}
+
+.barra-fill.obsoleto {
+  background: var(--naranja);
+}
+
+@media (max-width: 560px) {
+  .panel-estadistico-inv {
+    padding: 1rem;
+  }
+}
+
+/* =========================================================
+   SEDES (IMÁGENES AMPLIAS AL DOBLE DE ALTURA)
+   ========================================================= */
+#sedes section {
+  max-width: 1560px;
+  padding: 2.5rem 2%;
+}
+
+.sedes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  align-items: stretch;
+}
+
+.sede-card {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--borde);
+  border-top: 5px solid var(--azul-claro);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sede-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(0, 63, 125, 0.14);
+}
+
+.sede-card.principal {
+  border-top-color: var(--dorado);
+}
+
+.sede-header {
+  background: var(--azul);
+  color: #ffffff;
+  padding: 1.1rem 1.25rem;
+}
+
+.sede-header h3 {
+  font-size: 1.12rem;
+  margin-bottom: 0.2rem;
+}
+
+.sede-header small {
+  display: block;
+  font-size: 0.85rem;
+  opacity: 0.92;
+}
+
+.sede-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-bottom: 1px solid var(--borde);
+  flex-shrink: 0;
+}
+
+.sede-body {
+  padding: 1.3rem 1.35rem 1.4rem;
+  font-size: 0.95rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.sede-body p {
+  margin-bottom: 0.55rem;
+  line-height: 1.5;
+}
+
+.sede-body p:last-child {
+  margin-bottom: 0;
+}
+
+.sede-body strong {
+  color: var(--azul-claro);
+}
+
+@media (max-width: 1200px) {
+  .sedes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sede-img {
+    height: 380px;
+  }
+}
+
+@media (max-width: 600px) {
+  #sedes section {
+    padding: 1.75rem 4%;
+  }
+
+  .sedes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sede-img {
+    height: 320px;
   }
 }
