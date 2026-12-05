@@ -15,7 +15,7 @@
   </div>
   <nav id="menu" aria-label="Navegación principal">
     <button type="button" class="activo" data-pestana="inicio" onclick="mostrarPestana('inicio', this)">INICIO</button>
-    <button type="button" data-pestana="organigrama" onclick="mostrarPestana('organigrama', this)">ORGANIGRAMA</button>
+    <button type="button" data-pestana="organigrama" onclick="mostrarPestana('organigrama', this)">ORGANIZACION</button>
     <button type="button" data-pestana="sedes" onclick="mostrarPestana('sedes', this)">SEDES</button>
 
     <!-- MENÚ DESPLEGABLE EN LA BARRA SUPERIOR: SESIONES DIDÁCTICAS -> HABILIDADES -->
@@ -87,7 +87,6 @@
       </div>
     </section>
   </div>
-
 
 <!-- ORGANIGRAMA -->
   <div id="organigrama" class="pestana">
@@ -177,73 +176,49 @@
       <div class="sedes-grid">
 
         <div class="sede-card principal">
-          <div class="sede-header"><h3>Sede Principal</h3><small>Ciudad Guayana</small></div>
-          <img src="assets/img/plaza_meru.jpg" alt="Sede Principal en Ciudad Guayana, Estado Bolívar" class="sede-img">
+          <div class="sede-header"><h3>🏢 Sede Principal</h3><small>Ciudad Guayana</small></div>
+          <img src="assets/img/plaza_meru.jpg" alt="Sede Principal en Ciudad Guayana" class="sede-img">
           <div class="sede-body">
             <p><strong>Ubicación:</strong> Estado Bolívar</p>
-            <p><strong>Estructura:</strong> Edificio de 2 pisos</p>
-            <p><strong>Departamentos:</strong> Gerencia y Departamento de Planificación y Control</p>
+            <p><strong>Estructura:</strong> Edificio de 8 pisos</p>
+            <p><strong>Áreas:</strong> Gerencia, Planificación y TI</p>
             <p><strong>Soporte:</strong> Presencial (Dpto. de TI, piso 2)</p>
           </div>
         </div>
 
         <div class="sede-card">
-          <div class="sede-header"><h3>Sucursal 1</h3><small>Distrito Capital - Caracas</small></div>
-          <img src="assets/img/sucursal-caracas.jpg" alt="Sucursal 1 en Distrito Capital, Caracas" class="sede-img">
+          <div class="sede-header"><h3>📍 Sucursal 1</h3><small>Distrito Capital - Caracas</small></div>
+          <img src="assets/img/sucursal-caracas.jpg" alt="Sucursal 1 en Caracas" class="sede-img">
           <div class="sede-body">
-            <p><strong>Ubicación:</strong> Interior del país</p>
-            <p><strong>Soporte:</strong> Remoto desde Sede Principal</p>
+            <p><strong>Ubicación:</strong> Región Capital</p>
+            <p><strong>Estructura:</strong> Oficina operativa (7 equipos)</p>
             <p><strong>Dependencia:</strong> Total del Dpto. de TI</p>
+            <p><strong>Soporte:</strong> Remoto desde Sede Principal</p>
           </div>
         </div>
 
         <div class="sede-card">
-          <div class="sede-header"><h3>Sucursal 2</h3><small>Nueva Esparta - Isla de Margarita</small></div>
-          <img src="assets/img/sucursal-margarita.jpg" alt="Sucursal 2 en Nueva Esparta, Isla de Margarita" class="sede-img">
+          <div class="sede-header"><h3>📍 Sucursal 2</h3><small>Nueva Esparta - Isla de Margarita</small></div>
+          <img src="assets/img/sucursal-margarita.jpg" alt="Sucursal 2 en Isla de Margarita" class="sede-img">
           <div class="sede-body">
-            <p><strong>Ubicación:</strong> Interior del país</p>
-            <p><strong>Soporte:</strong> Remoto desde Sede Principal</p>
+            <p><strong>Ubicación:</strong> Región Insular</p>
+            <p><strong>Estructura:</strong> Oficina operativa (7 equipos)</p>
             <p><strong>Dependencia:</strong> Total del Dpto. de TI</p>
+            <p><strong>Soporte:</strong> Remoto desde Sede Principal</p>
           </div>
         </div>
 
         <div class="sede-card">
-          <div class="sede-header"><h3>Sucursal 3</h3><small>Santa Elena de Uairén</small></div>
-          <img src="assets/img/sucursal-santa-elena.jpg" alt="Sucursal 3 en Santa Elena de Uairén, Estado Bolívar" class="sede-img">
+          <div class="sede-header"><h3>📍 Sucursal 3</h3><small>Santa Elena de Uairén</small></div>
+          <img src="assets/img/sucursal-santa-elena.jpg" alt="Sucursal 3 en Santa Elena de Uairén" class="sede-img">
           <div class="sede-body">
-            <p><strong>Ubicación:</strong> Estado Bolívar</p>
-            <p><strong>Soporte:</strong> Remoto desde Sede Principal</p>
+            <p><strong>Ubicación:</strong> Estado Bolívar (Frontera Sur)</p>
+            <p><strong>Estructura:</strong> Oficina operativa (7 equipos)</p>
             <p><strong>Dependencia:</strong> Total del Dpto. de TI</p>
+            <p><strong>Soporte:</strong> Remoto desde Sede Principal</p>
           </div>
         </div>
 
-      </div>
-    </section>
-  </div>
-
-  <!-- DEPARTAMENTOS -->
-  <div id="departamentos" class="pestana">
-    <section>
-      <h2 class="section-title">Departamentos</h2>
-      <p class="section-sub">Cuatro áreas al servicio del turismo social</p>
-      <div class="departamentos-grid">
-        <div class="dept-card">
-          <h3>🌴 Turismo Social</h3>
-          <p>Diseño y ejecución de planes vacacionales y recreacionales adaptados a cada región.</p>
-        </div>
-        <div class="dept-card">
-          <h3>📋 Administración y Finanzas</h3>
-          <p>Gestión presupuestaria y control de los recursos de las cuatro sedes.</p>
-        </div>
-        <div class="dept-card">
-          <h3>🤝 Atención al Trabajador</h3>
-          <p>Vinculación con organismos públicos e institutos educativos.</p>
-        </div>
-        <div class="dept-card" style="border-bottom-color:var(--naranja);">
-          <h3>💻 Tecnología</h3>
-          <p>Inventario, soporte presencial y remoto, y administración del convenio de dotación.</p>
-          <div class="problema">⚠️ <strong>Problemática:</strong> 2 personas para 4 sedes, inventario desactualizado y equipos obsoletos.</div>
-        </div>
       </div>
     </section>
   </div>
@@ -273,10 +248,26 @@
       <h2 class="section-title">Inventario de Equipos</h2>
       <p class="section-sub">Modelos, marcas, memoria RAM, ubicación y problemas (40 equipos)</p>
       <div class="resumen">
-        <div class="num-card"><div class="num">40</div><div class="lbl">Equipos totales</div></div>
-        <div class="num-card naranja"><div class="num">6</div><div class="lbl">Obsoletos</div></div>
-        <div class="num-card rojo"><div class="num">9</div><div class="lbl">Fallas / Críticos</div></div>
-        <div class="num-card verde"><div class="num">25</div><div class="lbl">Operativos</div></div>
+        <div class="num-card" onclick="resetearFiltrosInventario()" title="Ver todos los equipos" style="cursor:pointer;">
+          <div class="num" id="statTotal">40</div>
+          <div class="lbl">EQUIPOS TOTALES</div>
+        </div>
+        <div class="num-card naranja" onclick="filtrarPorTarjeta('Obsoleto')" title="Filtrar obsoletos" style="cursor:pointer;">
+          <div class="num" id="statObsoletos">6</div>
+          <div class="lbl">OBSOLETOS</div>
+        </div>
+        <div class="num-card rojo" onclick="filtrarPorTarjeta('En reparación')" title="Filtrar fallas (En reparación)" style="cursor:pointer;">
+          <div class="num" id="statFallas">5</div>
+          <div class="lbl">FALLAS</div>
+        </div>
+        <div class="num-card amarillo" onclick="filtrarPorTarjeta('Crítico')" title="Filtrar críticos" style="cursor:pointer;">
+          <div class="num" id="statCriticos">4</div>
+          <div class="lbl">CRÍTICOS</div>
+        </div>
+        <div class="num-card verde" onclick="filtrarPorTarjeta('Operativo')" title="Filtrar operativos" style="cursor:pointer;">
+          <div class="num" id="statOperativos">25</div>
+          <div class="lbl">OPERATIVOS</div>
+        </div>
       </div>
       <div class="filtros">
         <select id="filtroSede" onchange="filtrarTabla()">
@@ -293,6 +284,36 @@
           <option>En reparación</option>
           <option>Crítico</option>
         </select>
+      </div>
+      <!-- PANEL ESTADÍSTICO VISUAL DE MONITOREO -->
+      <div class="panel-estadistico-inv" id="panelEstadisticoInv">
+        <div class="panel-est-header">
+          <div>
+            <h3>📊 Monitoreo Estadístico del Parque Tecnológico</h3>
+            <p id="resumenFiltroTexto">Mostrando los 40 equipos registrados en todas las sedes.</p>
+          </div>
+          <span class="badge-dinamico" id="porcentajeOperatividad">62.5% Operativo</span>
+        </div>
+
+        <div class="est-grid">
+          <!-- Distribución por Estado -->
+          <div class="est-card">
+            <h4>Estado de la Flota</h4>
+            <div id="barrasEstadoInv" class="barras-lista"></div>
+          </div>
+
+          <!-- Distribución por Sede -->
+          <div class="est-card">
+            <h4>Equipos y Riesgo por Sede</h4>
+            <div id="barrasSedeInv" class="barras-lista"></div>
+          </div>
+
+          <!-- Sistemas Operativos -->
+          <div class="est-card">
+            <h4>Sistemas Operativos (SO)</h4>
+            <div id="barrasSoInv" class="barras-lista"></div>
+          </div>
+        </div>
       </div>
       <div class="tabla-wrapper">
         <table id="tablaEquipos">
